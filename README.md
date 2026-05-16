@@ -61,8 +61,8 @@ cp .env.example .env
 ```bash
 mkdir -p ~/.config/vpn-tray
 chmod 700 ~/.config/vpn-tray
-printf "YOUR_VPN_USERNAME\nYOUR_VPN_PASSWORD\n" > ~/.config/vpn-tray/cyberghost-auth.txt
-chmod 600 ~/.config/vpn-tray/cyberghost-auth.txt
+printf "YOUR_VPN_USERNAME\nYOUR_VPN_PASSWORD\n" > ~/.config/vpn-tray/vpn-auth.txt
+chmod 600 ~/.config/vpn-tray/vpn-auth.txt
 ```
 
 6. Start app
@@ -83,7 +83,7 @@ or
 |---|---|---|
 | `VPN_CONFIG_PATH` | `/etc/openvpn/client` | Directory containing OpenVPN config |
 | `OPENVPN_CONFIG_FILE` | `openvpn.ovpn` | OpenVPN config filename |
-| `VPN_AUTH_FILE` | `~/.config/vpn-tray/cyberghost-auth.txt` | File containing VPN username/password |
+| `VPN_AUTH_FILE` | `~/.config/vpn-tray/vpn-auth.txt` | File containing VPN username/password |
 | `VPN_STATUS_INTERFACE` | `tun0` | Interface used for connection status |
 | `OPENVPN_BIN` | `openvpn` | OpenVPN binary name/path |
 | `PKEXEC_BIN` | `pkexec` | Privilege escalation binary |

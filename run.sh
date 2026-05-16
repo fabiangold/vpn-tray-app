@@ -1,3 +1,3 @@
 #!/bin/bash
-cd /home/fabiandev/vpn-tray-app
+cd "$(dirname "$0")"
 exec ./node_modules/.bin/electron . --no-sandbox --disable-gpu

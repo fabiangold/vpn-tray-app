@@ -4,7 +4,7 @@
 
 - Keine Secrets im Repository speichern.
 - Besonders sensibel: `.ovpn`, `*.crt`, `*.key`, `*.pem`, `*.p12`, `*.pfx`, `.env`, Auth-Dateien.
-- Zugangsdaten immer ausserhalb des Repos speichern (z. B. `~/.config/vpn-tray/cyberghost-auth.txt`).
+- Zugangsdaten immer ausserhalb des Repos speichern (z. B. `~/.config/vpn-tray/vpn-auth.txt`).
 - Vor jedem Push mit `git status` und Review pruefen.
 
 ## Falls versehentlich ein Secret committed wurde
@@ -18,7 +18,7 @@
 bfg --delete-files "*.key"
 
 # Beispiel: konkrete Datei entfernen
-bfg --delete-files "cyberghost-auth.txt"
+bfg --delete-files "vpn-auth.txt"
 
 git reflog expire --expire=now --all
 git gc --prune=now --aggressive

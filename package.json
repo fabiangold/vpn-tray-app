@@ -1,7 +1,7 @@
 {
   "name": "vpn-tray-app",
   "version": "1.0.0",
-  "description": "CyberGhost VPN Tray",
+  "description": "VPN Tray",
   "main": "main.js",
   "scripts": {
     "start": "electron ."

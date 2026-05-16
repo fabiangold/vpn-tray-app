@@ -38,7 +38,7 @@ loadEnvFile(path.join(__dirname, '.env'));
 const AUTH_DIR = path.join(os.homedir(), '.config', 'vpn-tray');
 const CONFIG_PATH = process.env.VPN_CONFIG_PATH || '/etc/openvpn/client';
 const OPENVPN_CONFIG_FILE = process.env.OPENVPN_CONFIG_FILE || 'openvpn.ovpn';
-const AUTH_FILE = process.env.VPN_AUTH_FILE || path.join(AUTH_DIR, 'cyberghost-auth.txt');
+const AUTH_FILE = process.env.VPN_AUTH_FILE || path.join(AUTH_DIR, 'vpn-auth.txt');
 const VPN_INTERFACE = process.env.VPN_STATUS_INTERFACE || 'tun0';
 const OPENVPN_BIN = process.env.OPENVPN_BIN || 'openvpn';
 const PKEXEC_BIN = process.env.PKEXEC_BIN || 'pkexec';
@@ -92,7 +92,7 @@ async function updateTray() {
         : 'GETRENNT';
     
     const contextMenu = Menu.buildFromTemplate([
-        { label: '[ CyberGhost VPN ]', enabled: false },
+        { label: '[ VPN ]', enabled: false },
         { label: `Status: ${statusText}`, enabled: false },
         { type: 'separator' },
         vpnConnected 
@@ -104,7 +104,7 @@ async function updateTray() {
     ]);
     
     tray.setContextMenu(contextMenu);
-    tray.setToolTip(`CyberGhost VPN - ${statusText}`);
+    tray.setToolTip(`VPN - ${statusText}`);
 }
 
 function connectVPN() {
