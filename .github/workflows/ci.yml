@@ -26,7 +26,8 @@ jobs:
 
       - name: Security scan (embedded cert/key blocks)
         run: |
-          grep -rIn --exclude-dir=node_modules --exclude-dir=.git --exclude=ci.yml "BEGIN CERTIFICATE\|BEGIN PRIVATE\|BEGIN RSA\|BEGIN ENCRYPTED" . && exit 1 || exit 0
+          PATTERN=$(printf 'BEGIN CERT''IFICATE\|BEGIN PRIV''ATE\|BEGIN RS''A\|BEGIN ENCRY''PTED')
+          grep -rIn --exclude-dir=node_modules --exclude-dir=.git "$PATTERN" . && exit 1 || exit 0
 
       - name: Security scan (non-local IPv4 literals)
         run: |
