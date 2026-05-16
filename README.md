@@ -35,7 +35,7 @@ Disconnected icon: ![Disconnected Icon](docs/icon-disconnected.svg)
 1. Clone repository
 
 ```bash
-git clone <YOUR_REPO_URL>
+git clone https://github.com/fabiangold/vpn-tray-app
 cd vpn-tray-app
 ```
 
