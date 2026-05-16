@@ -1,0 +1,2 @@
+# This repository currently uses Node.js/Electron, not Python runtime dependencies.
+# File kept intentionally for repository tooling compatibility.

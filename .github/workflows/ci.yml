@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Syntax check
+        run: node --check main.js
+
+      - name: Security scan (embedded cert/key blocks)
+        run: |
+          ! grep -RIn --exclude-dir=node_modules --exclude-dir=.git "BEGIN CERTIFICATE\|BEGIN PRIVATE\|BEGIN RSA\|BEGIN ENCRYPTED" .
+
+      - name: Security scan (non-local IPv4 literals)
+        run: |
+          ! grep -RIn --exclude-dir=node_modules --exclude-dir=.git -E "[0-9]{1,3}(\.[0-9]{1,3}){3}" . | grep -Ev "127\.0\.0\.1|0\.0\.0\.0|localhost"

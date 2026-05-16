@@ -1,0 +1,47 @@
+node_modules/
+
+# OpenVPN sensitive files
+*.ovpn
+*.crt
+*.pem
+*.key
+*.p12
+*.pfx
+*.ta
+*.tls
+ta.key
+
+# Config and secrets
+*.conf
+.env
+auth.txt
+credentials.*
+secrets.*
+
+# Logs and runtime files
+*.log
+openvpn.log
+status.log
+ipp.txt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Build artifacts
+dist/
+build/
+*.spec
+*.exe
+
+# IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
